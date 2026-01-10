@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_backend"
+
+[project]
+name = "vt"
+version = "0.1.0"
+description = "Gene expression prediction from WSI tile features using aggregation and Random Forest regression"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.20.0",
+    "pandas>=1.3.0",
+    "scikit-learn>=1.0.0",
+    "h5py>=3.0.0",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=1.9.0"]
+dev = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+]
+
+[project.scripts]
+vt = "vt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
